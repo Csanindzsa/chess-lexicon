@@ -1,5 +1,5 @@
 import chess
-from analyse import accepted, castling_is_visible, forks, is_simple, offers_material, retreat_or_plain_capture
+from analyse import accepted, castling_is_visible, forks, is_simple, offers_material, retreat_or_plain_capture, threatens_mate
 
 WIN, DRAW, LOSS = [900, 100, 0], [50, 900, 50], [0, 100, 900]
 
@@ -38,3 +38,8 @@ def test_fork():
     b = chess.Board('r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1')
     assert forks(b, chess.Move.from_uci('d5c7'))
     assert not forks(b, chess.Move.from_uci('d5f4'))
+
+
+def test_no_mate_threat_when_a_pass_leaves_no_moves():
+    after = chess.Board('8/8/8/8/8/5k2/5p2/5K2 b - - 0 1')   # if Black passed, White would be stalemated
+    assert threatens_mate(after) is False

@@ -98,6 +98,8 @@ def threatens_mate(after):
         return False
     b = after.copy(stack=False)
     b.push(chess.Move.null())
+    if not any(b.legal_moves):   # the pass left a stalemate: nothing to search
+        return False
     mate = search(chess.Board(b.fen()), PROBE, 1)[0][2]   # a fresh board: engines cannot take a null move
     return mate is not None and 0 < mate <= 5
 
