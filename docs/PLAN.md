@@ -16,15 +16,18 @@ Lichess has no ratings below 400, so 0-400 is built from the simplest 400-800 po
 (mate in 1-2, hanging pieces, simple recaptures).
 
 ## Accepted answers
-- Within 1 win-probability point of the best move (about 11 centipawns in an equal position).
+- Within 5 percentage points of win probability of the best move (about half a pawn of Stockfish evaluation in an equal position).
+  The hard maximum is 10 (about 1.1 pawns).
+- This is engine evaluation, not material: a sound pawn sacrifice already scores well and is accepted.
 - Same outcome class as the best move: a move that turns a win into a draw/loss, or a draw into a loss, is never accepted.
-- At most 3 answers. Every other move must be at least 5 points worse, otherwise drop the card.
+- At most 3 answers. Every other move must be at least 10 percentage points worse, otherwise drop the card.
 - Survivors get a much deeper second search. If the accepted set changes, drop the card.
-- 1, 3 and 5 are starting values; review them on the first 100 cards.
+- Store raw evaluations of the top 4 moves, so the tolerance can change without running Stockfish again.
+- Compare tolerances of 3, 5 and 10 on the first 100 cards: cards kept, and answers per card.
 
 ## Tricky moves
 Separate deck, because the answer is deliberately not the best move. Own criteria, modelled on Chess.com's published definition:
-- a sacrifice or tactical threat, not a retreat or simple recapture; costs 1-10 points; the best move is a different idea
+- a sacrifice or tactical threat, not a retreat or simple recapture; costs more than the accepted tolerance but at most 10 percentage points of win probability; the best move is a different idea
 - never changes the outcome class
 - only one reply holds, and a real opponent with time on the clock missed it
 - front: "Find the tricky move". Back: resulting board, plus one line with the correct reply and the best move.
@@ -39,3 +42,8 @@ Separate deck, because the answer is deliberately not the best move. Own criteri
 5. Publish: check AnkiWeb size limits and piece-set licence first.
 
 2% of games are held out of the deck (heldout=1) to test whether studying transfers to unseen positions.
+
+## Git and backup
+- Commit each working step after its tests pass, and push straight away.
+- Code, tests, docs and thresholds are tracked. Stockfish and downloaded games are not: they can be fetched again.
+- Stockfish results cannot be cheaply recreated: at the end of each batch, upload a compressed copy and the .apkg to a GitHub release.
