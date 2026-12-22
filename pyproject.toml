@@ -1,0 +1,14 @@
+[project]
+name = "chess-lexicon"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "chess>=2.0.0",
+    "genanki>=0.13.1",
+    "zstandard>=0.26.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
