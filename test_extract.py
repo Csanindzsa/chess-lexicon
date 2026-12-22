@@ -1,4 +1,4 @@
-from extract import band, candidates, win
+from extract import band, candidates, pick, win
 
 TAGS = {'WhiteElo': '900', 'BlackElo': '1300'}
 
@@ -28,3 +28,9 @@ def test_tricky_needs_a_failed_reply_and_time_on_the_clock():
     kinds = lambda clk: [k for *_, k, _, _, _ in candidates(TAGS, text.format(clk))]
     assert 'tricky' in kinds('0:05:00')
     assert 'tricky' not in kinds('0:00:10')
+
+
+def test_pick_caps_and_separates():
+    found = [('e%d' % p, 'a2a3', 'mistake', 20, 1500, p) for p in range(0, 60, 3)]
+    got = pick(found, 'g')
+    assert len(got) == 2 and abs(got[0][5] - got[1][5]) >= 8
