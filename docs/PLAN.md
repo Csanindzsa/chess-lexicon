@@ -15,6 +15,11 @@ Public Anki deck, about 100,000 positions, for all levels.
 Lichess has no ratings below 400, so 0-400 is built from the simplest 400-800 positions
 (mate in 1-2, hanging pieces, simple recaptures).
 
+Every band, including inside Tricky moves, has two subdecks by side to move, split about 50/50:
+`ChessLexicon::0800-1200::White to move`, `ChessLexicon::0800-1200::Black to move`,
+`ChessLexicon::Tricky moves::0800-1200::Black to move`. Zero-padded names keep the bands in order.
+Studying a band includes both colours; check in stage 2 that new cards from the two subdecks are mixed.
+
 ## Accepted answers
 - Within 5 percentage points of win probability of the best move (about half a pawn of Stockfish evaluation in an equal position).
   The hard maximum is 10 (about 1.1 pawns).
