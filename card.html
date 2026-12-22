@@ -1,0 +1,41 @@
+<div class="cl">
+  <div class="turn" id="cl-turn"></div>
+  %(top)s
+  <div id="cl-board"></div>
+  %(bottom)s
+</div>
+<svg width="0" height="0" style="position:absolute"><defs>%(pieces)s
+<marker id="cl-head" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f7a3d"/></marker></defs></svg>
+<script>
+(function () {
+  var asked = "{{FEN}}".split(" "), rows = "%(shown)s".split(" ")[0].split("/"), move = "%(move)s";
+  var white = asked[1] === "w", S = 45, out = "";
+  document.getElementById("cl-turn").textContent = (white ? "White" : "Black") + " to move";
+  function x(f) { return (white ? f : 7 - f) * S; }
+  function y(r) { return (white ? 7 - r : r) * S; }
+  function text(tx, ty, dark, s) {
+    return '<text x="' + tx + '" y="' + ty + '" font-size="10" font-weight="bold" fill="' + (dark ? "#f0d9b5" : "#946f51") + '">' + s + "</text>";
+  }
+  for (var r = 0; r < 8; r++) for (var f = 0; f < 8; f++) {
+    var dark = (r + f) %% 2 === 0;
+    out += '<rect x="' + x(f) + '" y="' + y(r) + '" width="45" height="45" fill="' + (dark ? "#b58863" : "#f0d9b5") + '"/>';
+    if (x(f) === 0) out += text(2, y(r) + 11, dark, r + 1);
+    if (y(r) === 7 * S) out += text(x(f) + 37, 357, dark, "abcdefgh"[f]);
+  }
+  if (move) {
+    var c = function (s) { return [x(s.charCodeAt(0) - 97) + 22.5, y(+s[1] - 1) + 22.5]; };
+    var a = c(move.slice(0, 2)), b = c(move.slice(2, 4));
+    out += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#1f7a3d" stroke-width="6" stroke-opacity=".7" marker-end="url(#cl-head)"/>';
+  }
+  rows.forEach(function (row, i) {
+    var f = 0;
+    row.split("").forEach(function (c) {
+      if (c > "0" && c < "9") { f += +c; return; }
+      var id = "cl-" + (c < "a" ? "w" : "b") + c.toLowerCase();
+      out += '<use href="#' + id + '" xlink:href="#' + id + '" x="' + x(f) + '" y="' + y(7 - i) + '"/>';
+      f++;
+    });
+  });
+  document.getElementById("cl-board").innerHTML = '<svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Chess position ' + rows.join("/") + '">' + out + "</svg>";
+})();
+</script>
