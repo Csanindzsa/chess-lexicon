@@ -1,5 +1,5 @@
 import chess
-from analyse import accepted, castling_is_visible, is_simple, offers_material, retreat_or_plain_capture
+from analyse import accepted, castling_is_visible, forks, is_simple, offers_material, retreat_or_plain_capture
 
 WIN, DRAW, LOSS = [900, 100, 0], [50, 900, 50], [0, 100, 900]
 
@@ -32,3 +32,9 @@ def test_simple_and_tricky_shapes():
     assert offers_material(b, chess.Move.from_uci('e4d6'))            # knight for a pawn
     assert not offers_material(b, chess.Move.from_uci('e4f2'))
     assert retreat_or_plain_capture(b, chess.Move.from_uci('e4f2'))
+
+
+def test_fork():
+    b = chess.Board('r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1')
+    assert forks(b, chess.Move.from_uci('d5c7'))
+    assert not forks(b, chess.Move.from_uci('d5f4'))

@@ -10,7 +10,6 @@ SF = 'bin/stockfish/stockfish-linux-x86-64-universal'
 WORKERS = 14   # 22 was barely faster and held the CPU at 90 C
 PROBE, SCREEN, VERIFY = 40_000, 300_000, 2_000_000      # nodes, one thread each
 TOLERANCE, GAP, MAX_ANSWERS = 5, 10, 3   # win-probability percent
-THREAT = 25                              # what a free second move must gain to count as a threat
 TARGET = {0: 5000, 400: 12000, 800: 20000, 1200: 22000, 1600: 20000, 2000: 13000, 2400: 7000, 2800: 1000}
 TRICKY_TARGET = {400: 700, 800: 900, 1200: 1000, 1600: 1000, 2000: 800, 2400: 500, 2800: 100}
 CORRECT_SHARE = 0.2
@@ -83,6 +82,26 @@ def offers_material(board, move):
     return False
 
 
+def forks(board, move):
+    """Does the moved piece attack two pieces that are loose or worth more than itself?"""
+    b = board.copy(stack=False)
+    b.push(move)
+    worth = VALUE[b.piece_type_at(move.to_square)]
+    targets = [s for s in b.attacks(move.to_square) if b.color_at(s) == b.turn and b.piece_type_at(s) != chess.PAWN
+               and (VALUE[b.piece_type_at(s)] > worth or not b.is_attacked_by(b.turn, s))]
+    return len(targets) >= 2
+
+
+def threatens_mate(after):
+    """Would the player who just moved have a forced mate if the opponent passed?"""
+    if after.is_check():
+        return False
+    b = after.copy(stack=False)
+    b.push(chess.Move.null())
+    mate = search(chess.Board(b.fen()), PROBE, 1)[0][2]   # a fresh board: engines cannot take a null move
+    return mate is not None and 0 < mate <= 5
+
+
 def retreat_or_plain_capture(board, move):
     step = chess.square_rank(move.to_square) - chess.square_rank(move.from_square)
     if (step < 0) if board.turn else (step > 0):
@@ -125,20 +144,13 @@ def tricky_move(board, played):
     after.push(move)
     if after.is_game_over():
         return 'plain', None, None
-    sacrifice = offers_material(board, move)
-    if not sacrifice and after.is_check():
+    if not (offers_material(board, move) or forks(board, move) or threatens_mate(after)):
         return 'plain', None, None
 
-    # Cheap checks first: most candidates have several good replies, or threaten nothing.
+    # Cheap check first: most candidates have several good replies.
     probe = search(after, PROBE, 2)
     if len(probe) < 2 or win(probe[0]) - win(probe[1]) < GAP - 2:
         return 'unclear', {'probe': probe}, None
-    if not sacrifice:
-        after_pass = after.copy(stack=False)
-        after_pass.push(chess.Move.null())
-        free = chess.Board(after_pass.fen())
-        if not free.is_valid() or win(search(free, PROBE, 1)[0]) - (100 - win(probe[0])) < THREAT:
-            return 'plain', {'probe': probe}, None
 
     def judge(nodes):
         root = search(board, nodes, 1)

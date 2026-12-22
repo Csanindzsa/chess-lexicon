@@ -22,7 +22,7 @@ Use only the file for your level if you sync with AnkiWeb: it limits the size of
 Any move listed under "Also accepted" counts as right.
 
 ## Tricky moves
-These are deliberately *not* the best move. They set the opponent a problem that has only one good answer.
+These are deliberately *not* the best move. Each is a sacrifice, a fork or a mate threat that sets the opponent a problem that has only one good answer.
 The back also shows that answer and the best move, so you know what you risk.
 
 ## How the answers were chosen

@@ -11,7 +11,7 @@ Public Anki deck, about 100,000 positions, for all levels.
 
 ## Decks (Lichess rating of the player who faced the position; starting targets)
 0-400: 5,000 | 400-800: 12,000 | 800-1200: 20,000 | 1200-1600: 22,000 | 1600-2000: 20,000 |
-2000-2400: 13,000 | 2400-2800: 7,000 | 2800+: up to 1,000 | Tricky moves: 5,000 extra, own deck split by band.
+2000-2400: 13,000 | 2400-2800: 7,000 | 2800+: up to 1,000 | Tricky moves: up to 5,000 extra, as many as pass, own deck split by band.
 Lichess has no ratings below 400, so 0-400 is built from the simplest 400-800 positions
 (mate in 1-2, hanging pieces, simple recaptures).
 
@@ -32,7 +32,7 @@ Studying a band includes both colours; check in stage 2 that new cards from the 
 
 ## Tricky moves
 Separate deck, because the answer is deliberately not the best move. Own criteria, modelled on Chess.com's published definition:
-- a sacrifice or tactical threat, not a retreat or simple recapture; costs more than the accepted tolerance but at most 10 percentage points of win probability; the best move is a different idea
+- a sacrifice, a fork, or a threat of forced mate (merely attacking one piece is not enough), not a retreat or simple recapture; costs more than the accepted tolerance but at most 10 percentage points of win probability; the best move is a different idea
 - never changes the outcome class
 - only one reply holds, and a real opponent with time on the clock missed it
 - front: "Find the tricky move". Back: resulting board, plus one line with the correct reply and the best move.
