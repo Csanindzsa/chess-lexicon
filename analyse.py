@@ -207,8 +207,7 @@ def main(scale=1.0):
                 out.commit()
         out.commit()
         print(dict(out.execute('SELECT status, COUNT(*) FROM result GROUP BY 1')), flush=True)
-    pool.close()
-    pool.join()
+    pool.terminate()   # engine threads keep workers alive, so a plain join would wait forever
 
 
 def plan(out, seen, scale):
@@ -244,7 +243,8 @@ def plan(out, seen, scale):
             ok = simple
         rate = max((ok + 1) / (tried + 5), 0.002)
         n = min(math.ceil(missing / rate), max(20, int(20000 * scale)))
-        jobs += [pool[e] for e in sorted(pool, key=lambda e: crc32(e.encode()))[:n] if e not in heldout]
+        free = [e for e in pool if e not in heldout]
+        jobs += [pool[e] for e in sorted(free, key=lambda e: crc32(e.encode()))[:n]]
     jobs.sort(key=lambda j: crc32(j[0].encode()))
     return jobs
 

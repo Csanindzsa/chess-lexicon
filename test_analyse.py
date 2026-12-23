@@ -43,3 +43,11 @@ def test_fork():
 def test_no_mate_threat_when_a_pass_leaves_no_moves():
     after = chess.Board('8/8/8/8/8/5k2/5p2/5K2 b - - 0 1')   # if Black passed, White would be stalemated
     assert threatens_mate(after) is False
+
+
+def test_deep_check_rejects_a_changed_result():
+    from recheck_tricky import holds
+    data = {'root': [['a', 120, None, WIN]], 'played': [['b', 60, None, WIN]],
+            'replies': [['c', -60, None, LOSS], ['d', -250, None, LOSS]]}
+    assert holds(data)
+    assert not holds({**data, 'played': [['b', 60, None, DRAW]]})
