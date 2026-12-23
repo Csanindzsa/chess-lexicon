@@ -7,7 +7,7 @@ import chess, chess.engine
 from zlib import crc32
 
 SF = 'bin/stockfish/stockfish-linux-x86-64-universal'
-WORKERS = 14   # 22 was barely faster and held the CPU at 90 C
+WORKERS = 22
 PROBE, SCREEN, VERIFY = 40_000, 300_000, 2_000_000      # nodes, one thread each
 TOLERANCE, GAP, MAX_ANSWERS = 5, 10, 3   # win-probability percent
 TARGET = {0: 5000, 400: 12000, 800: 20000, 1200: 22000, 1600: 20000, 2000: 13000, 2400: 7000, 2800: 1000}
