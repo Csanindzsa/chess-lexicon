@@ -1,6 +1,7 @@
 [project]
 name = "chess-lexicon"
 version = "0.1.0"
+license = "GPL-3.0-or-later"
 requires-python = ">=3.12"
 dependencies = [
     "chess>=2.0.0",

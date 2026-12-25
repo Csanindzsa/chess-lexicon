@@ -4,7 +4,8 @@ An Anki deck of chess positions from real games. Look at the board, decide on a 
 notation (`Nf3`, `exd5`, `O-O`), then turn the card. The back shows the best move and the board after it.
 
 ## Install
-1. Download the file for your level (ratings are Lichess ratings), or `ChessLexicon-Complete.apkg` for everything.
+1. Get the complete deck on [AnkiWeb](https://ankiweb.net/shared/info/1279544516), or download only the file for your level
+   from the [latest release](https://github.com/Csanindzsa/chess-lexicon/releases/latest) (levels are Lichess ratings).
 2. Open it with Anki on a computer, phone or tablet. It works offline.
 3. Each level has two subdecks, **White to move** and **Black to move**. Study one, or tap the level for both.
 
@@ -48,3 +49,6 @@ Stockfish 19 is expected at `bin/stockfish/stockfish-linux-x86-64-universal`.
 ## Credits
 Games: [Lichess open database](https://database.lichess.org) (CC0). Engine: [Stockfish](https://stockfishchess.org).
 Piece images: Colin M.L. Burnett, licensed under GFDL, BSD and GPL.
+
+## License
+Code: [GPL-3.0-or-later](LICENSE). The piece images keep their own licenses, see Credits.
